@@ -1,3 +1,4 @@
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -5,11 +6,24 @@ class Settings(BaseSettings):   # BaseSettings is the base class used to define 
     APP_NAME: str = "ElectroShop API"
     DEBUG: bool = False    # This defines whether debugging mode is enabled.
 
+    @field_validator("DEBUG", mode="before")
+    @classmethod
+    def parse_debug(cls, v):
+        if isinstance(v, str):
+            return v.lower() in ("true", "1", "t", "yes", "y")
+        return bool(v)
+
     DATABASE_URL: str
 
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+
+    
+    BREVO_API_KEY: str
+    BREVO_SENDER_EMAIL: str
+    BREVO_SENDER_NAME: str = "Ganaraj"
 
     model_config = SettingsConfigDict(
         env_file=".env",  # याचा अर्थ: "Pydantic, configuration च्या व्हॅल्यूज वाचण्यासाठी .env ही फाइल वापर."
