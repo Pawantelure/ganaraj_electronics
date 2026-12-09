@@ -13,6 +13,8 @@ from fastapi.openapi.utils import get_openapi
 from db.init_db import init_db
 
 # from services.admin_auth import create_initial_admin
+from fastapi.middleware.cors import CORSMiddleware
+
 
 from routers import admin_auth, customer, customer_auth, product_router, enquiries
 
@@ -93,6 +95,16 @@ app.include_router(admin_auth.router)
 app.include_router(customer_auth.router)
 app.include_router(customer.router)
 app.include_router(enquiries.router)
+
+
+# Add right after app = FastAPI(...)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 

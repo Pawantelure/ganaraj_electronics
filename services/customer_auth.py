@@ -78,7 +78,13 @@ async def send_registration_otp(
 
     # 3. Check cooldown between OTP requests (60 seconds)
     now = datetime.now(timezone.utc)
-    existing_record = get_verification_by_email(db, data.email)
+        # Line 81 - Pass CUSTOMER_REGISTRATION as purpose
+    existing_record = get_verification_by_email(
+        db,
+        data.email,
+        CUSTOMER_REGISTRATION
+    )
+    
     if existing_record and existing_record.last_sent_at:
         last_sent = existing_record.last_sent_at
         if last_sent.tzinfo is None:
@@ -100,6 +106,7 @@ async def send_registration_otp(
     create_or_update_otp(
         db=db,
         email=data.email,
+        purpose=CUSTOMER_REGISTRATION,
         otp_hash=otp_hash,
         otp_expires_at=otp_expires_at,
         last_sent_at=now

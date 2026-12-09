@@ -168,3 +168,144 @@
 2026-11-30 17:58:38,145 | INFO | services.product_service | Customer 1 submitted/updated review for product 2
 2026-12-01 20:38:11,050 | INFO | root | Logging initialized successfully
 2026-12-01 20:38:11,054 | INFO | main | Electronics Store API starting
+2026-12-09 00:35:59,634 | INFO | root | Logging initialized successfully
+2026-12-09 00:35:59,638 | INFO | main | Electronics Store API starting
+2026-12-09 00:36:45,440 | INFO | services.customer_auth | Request to send registration OTP for: pavantelure0@gmail.com
+2026-12-09 00:36:45,441 | INFO | repositories.customer | Fetching customer by email: pavantelure0@gmail.com
+2026-12-09 00:36:45,577 | WARNING | services.customer_auth | Registration OTP requested for existing email: pavantelure0@gmail.com
+2026-12-09 00:37:08,356 | INFO | services.customer_auth | Request to send registration OTP for: vijaythakur2595@gmail.com
+2026-12-09 00:37:08,356 | INFO | repositories.customer | Fetching customer by email: vijaythakur2595@gmail.com
+2026-12-09 00:37:08,359 | INFO | repositories.customer | Fetching customer by username: pawan1
+2026-12-09 00:37:11,014 | INFO | services.customer_auth | Request to send registration OTP for: vijaythakur2595@gmail.com
+2026-12-09 00:37:11,014 | INFO | repositories.customer | Fetching customer by email: vijaythakur2595@gmail.com
+2026-12-09 00:37:11,019 | INFO | repositories.customer | Fetching customer by username: pawan1
+2026-12-09 00:39:12,576 | INFO | root | Logging initialized successfully
+2026-12-09 00:43:47,519 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:43:50,044 | INFO | root | Logging initialized successfully
+2026-12-09 00:43:50,046 | INFO | main | Electronics Store API starting
+2026-12-09 00:44:25,791 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:44:28,169 | INFO | root | Logging initialized successfully
+2026-12-09 00:44:28,172 | INFO | main | Electronics Store API starting
+2026-12-09 00:46:21,189 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:46:23,554 | INFO | root | Logging initialized successfully
+2026-12-09 00:46:23,560 | INFO | main | Electronics Store API starting
+2026-12-09 00:46:23,735 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:46:25,459 | INFO | root | Logging initialized successfully
+2026-12-09 00:46:25,465 | INFO | main | Electronics Store API starting
+2026-12-09 00:47:25,664 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:47:27,985 | INFO | root | Logging initialized successfully
+2026-12-09 00:47:27,992 | INFO | main | Electronics Store API starting
+2026-12-09 00:48:37,467 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:48:45,541 | INFO | root | Logging initialized successfully
+2026-12-09 00:48:45,544 | INFO | main | Electronics Store API starting
+2026-12-09 00:50:19,966 | INFO | main | Electronics Store API shutting down
+2026-12-09 00:50:25,490 | INFO | root | Logging initialized successfully
+2026-12-09 00:50:25,492 | INFO | main | Electronics Store API starting
+2026-12-09 00:51:18,038 | INFO | services.customer_auth | Customer login attempt for: pavantelure0@gmail.com
+2026-12-09 00:51:18,038 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 00:51:18,166 | INFO | repositories.refresh_token | Refresh token created for CUSTOMER ID: 1
+2026-12-09 00:51:18,168 | INFO | services.customer_auth | Customer login successful. Customer ID: 1
+2026-12-09 00:52:10,643 | INFO | repositories.enquiry | Enquiry created with ID: 1
+2026-12-09 00:54:54,444 | INFO | services.customer_auth | Request to send registration OTP for: vijaythakur2595@gmail.com
+2026-12-09 00:54:54,444 | INFO | repositories.customer | Fetching customer by email: vijaythakur2595@gmail.com
+2026-12-09 00:54:54,448 | INFO | repositories.customer | Fetching customer by username: vijay
+2026-12-09 00:54:54,450 | INFO | repositories.email_verification | Fetching verification record for email: vijaythakur2595@gmail.com, purpose: CUSTOMER_REGISTRATION
+2026-12-09 00:54:54,461 | INFO | repositories.email_verification | Fetching verification record for email: vijaythakur2595@gmail.com, purpose: CUSTOMER_REGISTRATION
+2026-12-09 00:54:54,477 | INFO | repositories.email_verification | OTP saved successfully for vijaythakur2595@gmail.com (CUSTOMER_REGISTRATION)
+2026-12-09 00:54:55,732 | INFO | httpx | HTTP Request: POST https://api.brevo.com/v3/smtp/email "HTTP/1.1 201 Created"
+2026-12-09 00:54:55,736 | INFO | services.email_service | OTP email sent successfully to vijaythakur2595@gmail.com
+2026-12-09 00:56:02,150 | INFO | services.customer_auth | Verifying registration OTP for: vijaythakur2595@gmail.com
+2026-12-09 00:56:02,151 | INFO | repositories.email_verification | Fetching verification record for email: vijaythakur2595@gmail.com, purpose: CUSTOMER_REGISTRATION
+2026-12-09 00:56:02,158 | INFO | repositories.email_verification | OTP attempts incremented for vijaythakur2595@gmail.com: 1
+2026-12-09 00:56:10,484 | INFO | services.customer_auth | Verifying registration OTP for: vijaythakur2595@gmail.com
+2026-12-09 00:56:10,484 | INFO | repositories.email_verification | Fetching verification record for email: vijaythakur2595@gmail.com, purpose: CUSTOMER_REGISTRATION
+2026-12-09 00:56:10,491 | INFO | repositories.email_verification | Email verified successfully: vijaythakur2595@gmail.com
+2026-12-09 00:56:10,492 | INFO | services.customer_auth | OTP verified successfully in DB for: vijaythakur2595@gmail.com
+2026-12-09 00:56:49,326 | INFO | services.customer_auth | Finalizing registration for: vijaythakur2595@gmail.com
+2026-12-09 00:56:49,327 | INFO | repositories.email_verification | Fetching verification record for email: vijaythakur2595@gmail.com, purpose: CUSTOMER_REGISTRATION
+2026-12-09 00:56:49,328 | INFO | repositories.customer | Fetching customer by email: vijaythakur2595@gmail.com
+2026-12-09 00:56:49,329 | INFO | repositories.customer | Fetching customer by username: vijay
+2026-12-09 00:56:49,425 | INFO | repositories.customer | Customer record created successfully: 2
+2026-12-09 00:56:49,426 | INFO | repositories.email_verification | Fetching verification record for email: vijaythakur2595@gmail.com, purpose: CUSTOMER_REGISTRATION
+2026-12-09 00:56:49,427 | INFO | repositories.email_verification | Verification record deleted: vijaythakur2595@gmail.com (CUSTOMER_REGISTRATION)
+2026-12-09 00:56:49,428 | INFO | services.customer_auth | Customer registered successfully with ID: 2
+2026-12-09 00:57:07,536 | INFO | services.customer_auth | Customer login attempt for: vijaythakur2595@gmail.com
+2026-12-09 00:57:07,536 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 00:57:07,619 | INFO | repositories.refresh_token | Refresh token created for CUSTOMER ID: 2
+2026-12-09 00:57:07,623 | INFO | services.customer_auth | Customer login successful. Customer ID: 2
+2026-12-09 00:58:39,624 | INFO | services.admin_auth | Admin login attempt: admin
+2026-12-09 00:58:39,624 | INFO | repositories.admin_auth | Fetching admin by username or email
+2026-12-09 00:58:39,744 | INFO | repositories.refresh_token | Refresh token created for ADMIN ID: 2
+2026-12-09 00:58:39,745 | INFO | services.admin_auth | Admin login successful. ID: 2
+2026-12-09 00:59:03,109 | INFO | repositories.enquiry | Admin 2 replied to enquiry 1
+2026-12-09 01:02:13,909 | INFO | services.customer_auth | Customer login attempt for: pawan
+2026-12-09 01:02:13,909 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 01:02:18,863 | INFO | services.customer_auth | Customer login attempt for: pawan1
+2026-12-09 01:02:18,864 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 01:02:33,365 | INFO | services.customer_auth | Customer login attempt for: pawan
+2026-12-09 01:02:33,366 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 01:03:12,047 | INFO | services.customer_auth | Customer login attempt for: pavantelure0@gmail.com
+2026-12-09 01:03:12,048 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 01:03:12,142 | INFO | repositories.refresh_token | Refresh token created for CUSTOMER ID: 1
+2026-12-09 01:03:12,144 | INFO | services.customer_auth | Customer login successful. Customer ID: 1
+2026-12-09 01:13:09,324 | INFO | main | Health check requested
+2026-12-09 01:13:09,328 | INFO | main | Health check requested
+2026-12-09 01:14:42,748 | INFO | main | Health check requested
+2026-12-09 01:14:42,754 | INFO | main | Health check requested
+2026-12-09 01:15:35,471 | INFO | repositories.product_repository | Review created for product 1 by customer 1
+2026-12-09 01:15:35,471 | INFO | services.product_service | Customer 1 submitted/updated review for product 1
+2026-12-09 01:16:42,616 | INFO | repositories.customer | Fetching customer by id: 1
+2026-12-09 01:16:42,625 | INFO | repositories.customer | Fetching customer by id: 1
+2026-12-09 01:16:54,175 | INFO | repositories.customer | Fetching customer by id: 1
+2026-12-09 01:16:54,178 | INFO | services.customer | Updating profile for customer: 1
+2026-12-09 01:16:54,179 | INFO | repositories.customer | Customer record updated successfully: 1
+2026-12-09 01:16:58,179 | INFO | repositories.customer | Fetching customer by id: 1
+2026-12-09 01:16:58,183 | INFO | services.customer | Updating profile for customer: 1
+2026-12-09 01:16:58,186 | INFO | repositories.customer | Customer record updated successfully: 1
+2026-12-09 01:18:17,547 | INFO | repositories.product_repository | Review updated. Review ID: 1
+2026-12-09 01:18:17,548 | INFO | services.product_service | Customer 1 submitted/updated review for product 2
+2026-12-09 01:18:25,042 | INFO | repositories.product_repository | Review updated. Review ID: 1
+2026-12-09 01:18:25,042 | INFO | services.product_service | Customer 1 submitted/updated review for product 2
+2026-12-09 01:26:18,293 | INFO | services.admin_auth | Admin registration OTP requested: pavantelure0@gmail.com
+2026-12-09 01:26:18,293 | INFO | repositories.admin_auth | Fetching admin by email
+2026-12-09 01:26:18,299 | INFO | repositories.admin_auth | Fetching admin by username
+2026-12-09 01:26:18,302 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: ADMIN_REGISTRATION
+2026-12-09 01:26:18,306 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: ADMIN_REGISTRATION
+2026-12-09 01:26:18,321 | INFO | repositories.email_verification | OTP saved successfully for pavantelure0@gmail.com (ADMIN_REGISTRATION)
+2026-12-09 01:26:19,793 | INFO | httpx | HTTP Request: POST https://api.brevo.com/v3/smtp/email "HTTP/1.1 201 Created"
+2026-12-09 01:26:19,796 | INFO | services.email_service | OTP email sent successfully to pavantelure0@gmail.com
+2026-12-09 01:26:53,032 | INFO | services.admin_auth | Admin registration OTP requested: pavantelure0@gmail.com
+2026-12-09 01:26:53,032 | INFO | repositories.admin_auth | Fetching admin by email
+2026-12-09 01:26:53,042 | INFO | repositories.admin_auth | Fetching admin by username
+2026-12-09 01:26:53,050 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: ADMIN_REGISTRATION
+2026-12-09 01:27:19,862 | INFO | services.admin_auth | Admin registration OTP requested: pavantelure0@gmail.com
+2026-12-09 01:27:19,863 | INFO | repositories.admin_auth | Fetching admin by email
+2026-12-09 01:27:19,871 | INFO | repositories.admin_auth | Fetching admin by username
+2026-12-09 01:27:19,872 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: ADMIN_REGISTRATION
+2026-12-09 01:27:19,875 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: ADMIN_REGISTRATION
+2026-12-09 01:27:19,882 | INFO | repositories.email_verification | OTP saved successfully for pavantelure0@gmail.com (ADMIN_REGISTRATION)
+2026-12-09 01:27:21,141 | INFO | httpx | HTTP Request: POST https://api.brevo.com/v3/smtp/email "HTTP/1.1 201 Created"
+2026-12-09 01:27:21,146 | INFO | services.email_service | OTP email sent successfully to pavantelure0@gmail.com
+2026-12-09 01:34:28,122 | INFO | services.admin_auth | Admin password reset requested: pavantelure0@gmail.com
+2026-12-09 01:34:28,124 | INFO | repositories.admin_auth | Fetching admin by email
+2026-12-09 01:35:28,773 | INFO | services.customer_auth | Password reset OTP requested for: pavantelure0@gmail.com
+2026-12-09 01:35:28,773 | INFO | repositories.customer | Fetching customer by email: pavantelure0@gmail.com
+2026-12-09 01:35:28,779 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: CUSTOMER_PASSWORD_RESET
+2026-12-09 01:35:28,783 | INFO | repositories.email_verification | Fetching verification record for email: pavantelure0@gmail.com, purpose: CUSTOMER_PASSWORD_RESET
+2026-12-09 01:35:28,793 | INFO | repositories.email_verification | OTP saved successfully for pavantelure0@gmail.com (CUSTOMER_PASSWORD_RESET)
+2026-12-09 01:35:30,141 | INFO | httpx | HTTP Request: POST https://api.brevo.com/v3/smtp/email "HTTP/1.1 201 Created"
+2026-12-09 01:35:30,144 | INFO | services.email_service | OTP email sent successfully to pavantelure0@gmail.com
+2026-12-09 01:44:31,466 | INFO | main | Health check requested
+2026-12-09 01:44:31,470 | INFO | main | Health check requested
+2026-12-09 02:02:06,625 | INFO | services.customer_auth | Customer login attempt for: pavantelure0@gmail.com
+2026-12-09 02:02:06,626 | INFO | repositories.customer | Fetching customer by email or username
+2026-12-09 02:02:06,724 | INFO | repositories.refresh_token | Refresh token created for CUSTOMER ID: 1
+2026-12-09 02:02:06,724 | INFO | services.customer_auth | Customer login successful. Customer ID: 1
+2026-12-09 02:02:18,922 | WARNING | repositories.refresh_token | Refresh token family revoked: 8d6e3918-e6ed-4e22-8a2f-1c983e6d54f5
+2026-12-09 02:02:18,923 | INFO | services.token_service | User session logged out. Subject type: CUSTOMER, ID: 1
+2026-12-09 02:02:33,558 | INFO | services.admin_auth | Admin login attempt: admin
+2026-12-09 02:02:33,559 | INFO | repositories.admin_auth | Fetching admin by username or email
+2026-12-09 02:02:33,649 | INFO | repositories.refresh_token | Refresh token created for ADMIN ID: 2
+2026-12-09 02:02:33,652 | INFO | services.admin_auth | Admin login successful. ID: 2
+2026-12-09 02:03:58,017 | WARNING | repositories.refresh_token | Refresh token family revoked: 4790c1ce-2248-4b8e-accb-7ab61dc12439
+2026-12-09 02:03:58,019 | INFO | services.token_service | User session logged out. Subject type: ADMIN, ID: 2

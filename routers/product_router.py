@@ -102,9 +102,8 @@ def get_all_products(
     db: Session = Depends(get_db)
 ):
 
-    role = current_user.get("role")
-
-    is_admin = role == "ADMIN"
+    # In get_all_products (replace lines 105-107)
+    is_admin = current_user is not None and current_user.get("role") == "ADMIN"
 
     return product_service.get_products(
         db,
@@ -130,9 +129,7 @@ def get_product_by_id(
     db: Session = Depends(get_db)
 ):
 
-    is_admin = (
-        current_user.get("role") == "ADMIN"
-    )
+    is_admin = current_user is not None and current_user.get("role") == "ADMIN"
 
     return product_service.get_product(
         db,
