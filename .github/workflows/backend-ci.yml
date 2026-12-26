@@ -35,9 +35,20 @@ jobs:
         run: |
           python -m compileall -q .
 
-      # - name: Run Tests
-      #   run: |
-      #     pytest -v
+      - name: Check Environment Variables
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
+        run: |
+          python -c "import os; keys=['DATABASE_URL','JWT_SECRET_KEY','BREVO_API_KEY','BREVO_SENDER_EMAIL']; [print(f'{k}: {bool(os.getenv(k))}') for k in keys]"
+
       - name: Verify FastAPI Application
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET_KEY: ${{ secrets.JWT_SECRET_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_SENDER_EMAIL: ${{ secrets.BREVO_SENDER_EMAIL }}
         run: |
           python -c "from main import app; print(app.title)"
