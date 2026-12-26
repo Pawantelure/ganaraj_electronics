@@ -41,7 +41,7 @@ async def send_otp_email(
         "htmlContent": f"""
             <html>
                 <body>
-                    <h2>Welcome to ElectroShop!</h2>
+                    <h2>Welcome to Ganaraj Electronics!</h2>
 
                     <p>Your email verification OTP is:</p>
 
