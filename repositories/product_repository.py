@@ -146,32 +146,27 @@ def update_product(
         raise
 
 
-def deactivate_product(
+def delete_product(
     db: Session,
     product: Product
 ):
 
     try:
-
-        product.is_active = False
-
+        product_id = product.id
+        db.delete(product)
         db.commit()
 
-        db.refresh(product)
-
         logger.info(
-            "Product deactivated. Product ID: %s",
-            product.id
+            "Product deleted. Product ID: %s",
+            product_id
         )
-
-        return product
 
     except Exception:
 
         db.rollback()
 
         logger.exception(
-            "Error deactivating product"
+            "Error deleting product"
         )
 
         raise
@@ -195,7 +190,9 @@ def add_product_images(
 
             image = ProductImage(
                 product_id=product_id,
-                image_url=image_data["image_url"],
+                image_url="/",
+                image_data=image_data["image_data"],
+                content_type=image_data["content_type"],
                 display_order=image_data["display_order"],
                 is_primary=image_data["is_primary"]
             )
@@ -203,6 +200,15 @@ def add_product_images(
             db.add(image)
 
             images.append(image)
+
+        db.commit()
+
+        for image in images:
+
+            db.refresh(image)
+            image.image_url = (
+                f"/products/{product_id}/images/{image.id}"
+            )
 
         db.commit()
 

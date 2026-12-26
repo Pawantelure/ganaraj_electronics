@@ -309,3 +309,79 @@
 2026-12-09 02:02:33,652 | INFO | services.admin_auth | Admin login successful. ID: 2
 2026-12-09 02:03:58,017 | WARNING | repositories.refresh_token | Refresh token family revoked: 4790c1ce-2248-4b8e-accb-7ab61dc12439
 2026-12-09 02:03:58,019 | INFO | services.token_service | User session logged out. Subject type: ADMIN, ID: 2
+2026-12-25 10:36:03,454 | INFO | root | Logging initialized successfully
+2026-12-25 10:36:03,460 | INFO | main | Electronics Store API starting
+2026-12-25 10:36:30,658 | INFO | main | Health check requested
+2026-12-25 10:36:30,671 | INFO | main | Health check requested
+2026-12-25 11:18:26,469 | INFO | main | Electronics Store API shutting down
+2026-12-26 14:03:51,391 | INFO | root | Logging initialized successfully
+2026-12-26 14:03:51,396 | INFO | main | Electronics Store API starting
+2026-12-26 14:04:06,189 | INFO | main | Health check requested
+2026-12-26 14:04:06,193 | INFO | main | Health check requested
+2026-12-26 14:08:55,765 | INFO | services.admin_auth | Admin login attempt: admin
+2026-12-26 14:08:55,765 | INFO | repositories.admin_auth | Fetching admin by username or email
+2026-12-26 14:08:55,895 | INFO | repositories.refresh_token | Refresh token created for ADMIN ID: 2
+2026-12-26 14:08:55,896 | INFO | services.admin_auth | Admin login successful. ID: 2
+2026-12-26 14:10:56,840 | INFO | routers.product_router | Admin creating a new product
+2026-12-26 14:10:56,864 | INFO | repositories.product_repository | Product created. Product ID: 4
+2026-12-26 14:10:56,865 | INFO | services.product_service | Product created successfully: 4
+2026-12-26 14:10:56,907 | INFO | repositories.product_repository | 1 images added to product 4
+2026-12-26 14:10:56,907 | INFO | routers.product_router | Admin uploaded images for product 4
+2026-12-26 14:15:00,535 | INFO | main | Health check requested
+2026-12-26 14:15:00,540 | INFO | main | Health check requested
+2026-12-26 14:15:02,675 | INFO | main | Health check requested
+2026-12-26 14:15:02,677 | INFO | main | Health check requested
+2026-12-26 14:15:03,516 | INFO | main | Health check requested
+2026-12-26 14:15:03,519 | INFO | main | Health check requested
+2026-12-26 14:15:04,246 | INFO | main | Health check requested
+2026-12-26 14:15:04,250 | INFO | main | Health check requested
+2026-12-26 14:15:05,000 | INFO | main | Health check requested
+2026-12-26 14:15:05,004 | INFO | main | Health check requested
+2026-12-26 14:15:15,755 | INFO | main | Electronics Store API shutting down
+2026-12-26 14:15:19,556 | INFO | root | Logging initialized successfully
+2026-12-26 14:15:19,559 | INFO | main | Electronics Store API starting
+2026-12-26 14:15:24,673 | INFO | main | Health check requested
+2026-12-26 14:15:24,677 | INFO | main | Health check requested
+2026-12-26 14:19:05,549 | INFO | main | Health check requested
+2026-12-26 14:19:05,552 | INFO | main | Health check requested
+2026-12-26 14:32:34,331 | INFO | main | Health check requested
+2026-12-26 14:32:34,370 | INFO | main | Health check requested
+2026-12-26 14:36:03,433 | INFO | main | Health check requested
+2026-12-26 14:36:03,442 | INFO | main | Health check requested
+2026-12-26 14:36:30,334 | INFO | main | Health check requested
+2026-12-26 14:36:30,340 | INFO | main | Health check requested
+2026-12-26 14:39:01,589 | INFO | repositories.refresh_token | Refresh token revoked. Token ID: 7
+2026-12-26 14:39:01,595 | INFO | repositories.refresh_token | Refresh token created for ADMIN ID: 2
+2026-12-26 14:39:01,597 | INFO | services.token_service | Tokens successfully rotated for ADMIN ID: 2
+2026-12-26 14:39:17,692 | INFO | main | Health check requested
+2026-12-26 14:39:17,698 | INFO | main | Health check requested
+2026-12-26 14:39:34,112 | INFO | main | Health check requested
+2026-12-26 14:39:34,120 | INFO | main | Health check requested
+2026-12-26 14:39:35,053 | INFO | main | Health check requested
+2026-12-26 14:39:35,057 | INFO | main | Health check requested
+2026-12-26 14:39:38,817 | INFO | main | Health check requested
+2026-12-26 14:39:38,822 | INFO | main | Health check requested
+2026-12-26 14:39:57,072 | INFO | repositories.product_repository | Product deactivated. Product ID: 1
+2026-12-26 14:39:57,073 | INFO | services.product_service | Product deactivated: 1
+2026-12-26 14:40:02,458 | INFO | main | Health check requested
+2026-12-26 14:40:02,484 | INFO | main | Health check requested
+2026-12-26 14:40:16,538 | INFO | main | Health check requested
+2026-12-26 14:40:16,541 | INFO | main | Health check requested
+2026-12-26 14:53:51,308 | INFO | main | Electronics Store API shutting down
+2026-12-26 14:53:55,245 | INFO | root | Logging initialized successfully
+2026-12-26 14:53:55,253 | INFO | main | Electronics Store API starting
+2026-12-26 14:54:08,294 | INFO | main | Electronics Store API shutting down
+2026-12-26 14:54:11,051 | INFO | root | Logging initialized successfully
+2026-12-26 14:54:11,055 | INFO | main | Electronics Store API starting
+2026-12-26 14:54:25,810 | INFO | main | Electronics Store API shutting down
+2026-12-26 14:54:28,658 | INFO | root | Logging initialized successfully
+2026-12-26 14:54:28,665 | INFO | main | Electronics Store API starting
+2026-12-26 14:56:57,055 | INFO | main | Health check requested
+2026-12-26 14:56:57,059 | INFO | main | Health check requested
+2026-12-26 14:57:46,041 | INFO | repositories.product_repository | Product deleted. Product ID: 4
+2026-12-26 14:57:46,042 | INFO | services.product_service | Product deleted: 4
+2026-12-26 14:58:44,149 | INFO | main | Health check requested
+2026-12-26 14:58:44,159 | INFO | main | Health check requested
+2026-12-26 16:16:17,326 | INFO | root | Logging initialized successfully
+2026-12-26 16:16:17,330 | INFO | main | Electronics Store API starting
+2026-12-26 16:25:43,231 | INFO | main | Electronics Store API shutting down

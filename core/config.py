@@ -24,7 +24,6 @@ class Settings(BaseSettings):   # BaseSettings is the base class used to define 
     BREVO_API_KEY: str
     BREVO_SENDER_EMAIL: str
     BREVO_SENDER_NAME: str = "Ganaraj"
-
     model_config = SettingsConfigDict(
         env_file=".env",  # याचा अर्थ: "Pydantic, configuration च्या व्हॅल्यूज वाचण्यासाठी .env ही फाइल वापर."
         extra="ignore",  # याचा अर्थ: "Settings class मध्ये नसलेली अतिरिक्त configuration आली, तर तिला दुर्लक्षित कर."

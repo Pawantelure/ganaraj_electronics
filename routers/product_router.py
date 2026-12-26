@@ -11,6 +11,7 @@ from fastapi import (
     File,
     Query
 )
+from fastapi.responses import Response
 
 from sqlalchemy.orm import Session
 
@@ -24,8 +25,7 @@ from core.permissions import (
 )
 
 from core.file_storage import (
-    save_product_image,
-    delete_product_image
+    read_product_image
 )
 
 from repositories import product_repository
@@ -102,14 +102,10 @@ def get_all_products(
     db: Session = Depends(get_db)
 ):
 
-    # In get_all_products (replace lines 105-107)
-    is_admin = current_user is not None and current_user.get("role") == "ADMIN"
-
     return product_service.get_products(
         db,
         page=page,
-        page_size=page_size,
-        is_admin=is_admin
+        page_size=page_size
     )
 
 
@@ -168,7 +164,7 @@ def update_product(
 
 # =========================================
 # DELETE PRODUCT
-# ADMIN ONLY - SOFT DELETE
+# ADMIN ONLY - HARD DELETE
 # =========================================
 
 @router.delete(
@@ -180,7 +176,7 @@ def delete_product(
     db: Session = Depends(get_db)
 ):
 
-    return product_service.deactivate_product(
+    return product_service.delete_product(
         db,
         product_id
     )
@@ -201,8 +197,6 @@ async def upload_product_images(
     files: list[UploadFile] = File(...),
     db: Session = Depends(get_db)
 ):
-
-    saved_paths = []
 
     try:
 
@@ -252,15 +246,12 @@ async def upload_product_images(
 
         for index, file in enumerate(files):
 
-            image_path = await save_product_image(
-                file
-            )
-
-            saved_paths.append(image_path)
+            image_data, content_type = await read_product_image(file)
 
             image_records.append(
                 {
-                    "image_url": image_path,
+                    "image_data": image_data,
+                    "content_type": content_type,
                     "display_order": next_order + index,
                     "is_primary": (
                         not existing_primary
@@ -299,11 +290,6 @@ async def upload_product_images(
     except HTTPException:
 
         db.rollback()
-
-        for image_path in saved_paths:
-
-            delete_product_image(image_path)
-
         raise
 
     except Exception:
@@ -314,22 +300,40 @@ async def upload_product_images(
             "Image upload failed for product %s",
             product_id
         )
-
-        for image_path in saved_paths:
-
-            delete_product_image(image_path)
-
         raise HTTPException(
             status_code=500,
             detail="Image upload failed"
         )
-    finally:
 
-        for file in files:
 
-            if not file.close:
+# =========================================
+# SERVE PRODUCT IMAGE
+# =========================================
 
-                await file.close()
+@router.get(
+    "/{product_id}/images/{image_id}"
+)
+def get_product_image(
+    product_id: int,
+    image_id: int,
+    db: Session = Depends(get_db)
+):
+
+    image = product_repository.get_product_image_by_id(db, image_id)
+
+    if not image or image.product_id != product_id:
+        raise HTTPException(status_code=404, detail="Product image not found")
+
+    if not image.image_data:
+        raise HTTPException(
+            status_code=404,
+            detail="Product image data not found"
+        )
+
+    return Response(
+        content=image.image_data,
+        media_type=image.content_type or "application/octet-stream"
+    )
 
 
 # =========================================
@@ -375,16 +379,7 @@ def delete_product_image_api(
             detail="Product image not found"
         )
 
-    image_path = image.image_url
-
-    product_repository.delete_product_image_record(
-        db,
-        image
-    )
-
-    delete_product_image(
-        image_path
-    )
+    product_repository.delete_product_image_record(db, image)
 
     return {
         "message": "Product image deleted successfully",

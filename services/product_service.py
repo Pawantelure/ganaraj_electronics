@@ -188,8 +188,7 @@ def get_product(
 def get_products(
     db,
     page: int = 1,
-    page_size: int = 20,
-    is_admin: bool = False
+    page_size: int = 20
 ):
 
     skip = (
@@ -201,7 +200,7 @@ def get_products(
             db,
             skip=skip,
             limit=page_size,
-            active_only=not is_admin
+            active_only=True
         )
     )
 
@@ -312,10 +311,10 @@ def update_product(
 
 
 # =========================================
-# DEACTIVATE PRODUCT
+# DELETE PRODUCT
 # =========================================
 
-def deactivate_product(
+def delete_product(
     db,
     product_id: int
 ):
@@ -332,25 +331,18 @@ def deactivate_product(
             detail="Product not found"
         )
 
-    if not product.is_active:
-
-        raise HTTPException(
-            status_code=400,
-            detail="Product is already deactivated"
-        )
-
-    repository.deactivate_product(
+    repository.delete_product(
         db,
         product
     )
 
     logger.info(
-        "Product deactivated: %s",
+        "Product deleted: %s",
         product_id
     )
 
     return {
-        "message": "Product deactivated successfully",
+        "message": "Product deleted successfully",
         "product_id": product_id
     }
 

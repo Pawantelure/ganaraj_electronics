@@ -5,12 +5,13 @@ from sqlalchemy import (
     String,
     Boolean,
     DateTime,
-    ForeignKey
+    ForeignKey,
+    LargeBinary
 )
 
 from sqlalchemy.sql import func
 
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import deferred, relationship
 
 from db.base import Base
 
@@ -38,6 +39,18 @@ class ProductImage(Base):
     image_url = Column(
         String(500),
         nullable=False
+    )
+
+    image_data = deferred(
+        Column(
+            LargeBinary,
+            nullable=True
+        )
+    )
+
+    content_type = Column(
+        String(100),
+        nullable=True
     )
 
     display_order = Column(
