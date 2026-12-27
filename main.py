@@ -73,22 +73,22 @@ def custom_openapi():
 
 app.openapi = custom_openapi
 
-BASE_DIR = Path(__file__).resolve().parent
+# BASE_DIR = Path(__file__).resolve().parent
 
-UPLOAD_DIR = BASE_DIR / "uploads"
+# UPLOAD_DIR = BASE_DIR / "uploads"
 
-UPLOAD_DIR.mkdir(
-    parents=True,
-    exist_ok=True
-)
+# UPLOAD_DIR.mkdir(
+#     parents=True,
+#     exist_ok=True
+# )
 
-app.mount(
-    "/uploads",
-    StaticFiles(
-        directory=str(UPLOAD_DIR)
-    ),
-    name="uploads"
-)
+# app.mount(
+#     "/uploads",
+#     StaticFiles(
+#         directory=str(UPLOAD_DIR)
+#     ),
+#     name="uploads"
+# )
 
 app.include_router(product_router.router)
 app.include_router(admin_auth.router)
@@ -117,4 +117,12 @@ def health_check():
     return {
         "status": "healthy",
         "application": settings.APP_NAME,
+    }
+    
+@app.get("/")
+def root():
+    return {
+        "message": "Welcome to Ganaraj Electronics API",
+        "status": "running",
+        "docs": "/docs"
     }
